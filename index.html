@@ -139,6 +139,67 @@ main{padding:27px 24px 24px;max-width:1260px}
 <div class="nav admin-only hidden" data-page="users"><span class="ico">♧</span> Кабинеты помощников</div>
 <div class="nav" data-page="events"><span class="ico">▣</span> События и календарь</div>
 <div class="nav" data-page="announcements"><span class="ico">▤</span> Объявления</div>
+ </style>
+</head>
+<body>
+<div id="authView" class="authbg">
+ <div class="authwrap">
+  <div class="authcard">
+   <div class="authlogo">my<span>SCHOOL</span></div>
+   <div class="authbrand">Личный кабинет класса</div>
+   <h1 id="authTitle">Вход в систему</h1>
+   <div class="field"><label>Электронная почта</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"></div>
+   <div class="field"><label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль"></div>
+   <div class="field hidden" id="nameField"><label>ФИО</label><input id="displayName" autocomplete="name" placeholder="Фамилия, имя, отчество"></div>
+   <button class="primary" id="authButton" onclick="authAction()">Войти</button>
+   <div class="switch" id="authSwitch" onclick="toggleAuth()">Зарегистрироваться</div>
+   <p id="authError" style="color:#c23d4a;font-size:13px;margin:16px 0 0"></p>
+   <div class="authfoot">mySCHOOL · независимый учебный проект</div>
+  </div>
+  <div class="authhint"><div class="hinticon">ⓘ</div><b>Кабинет старосты</b>Управление делами класса, журналом и обращениями помощников.<br><br>Изменения баллов проходят проверку главного старосты.</div>
+  <div class="authbottom"><span>Учебный проект mySCHOOL</span></div>
+ </div>
+</div>
+<div id="welcomeView" class="hidden" style="min-height:100vh;background:#eef3fb;padding:8vh 20px;align-items:center;justify-content:center">
+ <div style="width:min(760px,100%);background:#fff;border:1px solid #e1e7f1;border-radius:16px;box-shadow:0 12px 40px #193b7018;overflow:hidden">
+  <div style="height:9px;background:#3656c7"></div>
+  <div style="padding:clamp(28px,6vw,58px);text-align:center">
+   <div style="font-size:13px;font-weight:700;letter-spacing:1.6px;color:#5273b8;text-transform:uppercase;margin-bottom:22px">Личный кабинет класса · mySCHOOL</div>
+   <div style="width:76px;height:76px;border-radius:50%;background:#eaf1ff;color:#315ec3;display:grid;place-items:center;font-size:34px;margin:0 auto 24px">✓</div>
+   <h1 id="welcomeName" style="font-size:clamp(25px,4vw,36px);line-height:1.25;color:#1c2b49;font-weight:650;margin:0 0 12px">Здравствуйте!</h1>
+   <p style="font-size:16px;color:#687995;margin:0 auto 30px;max-width:500px;line-height:1.6">Добро пожаловать в кабинет старосты. Здесь собраны основные инструменты для организации жизни класса.</p>
+   <button class="primary" style="min-width:260px;padding:15px 24px;font-size:16px;border-radius:7px" onclick="enterCabinet()">Войти в кабинет　→</button>
+   <div style="font-size:12px;color:#718096;margin-top:12px">Вы уже авторизованы. Повторно вводить логин и пароль не нужно.</div>
+   <div style="font-size:11px;color:#9aa5b7;margin-top:28px">Независимый учебный проект · неофициальный сервис</div>
+  </div>
+ </div>
+</div>
+<div id="appView" class="hidden">
+<header class="top"><div class="logo"><span>my</span>SCHOOL</div><nav class="topnav"><span>Новости</span><span>Вопросы и ответы</span><span>Полезные ссылки</span><span>Опросы</span></nav><div class="top-actions"><button class="top-icon" title="Уведомления">♧<i></i></button><button class="top-icon" title="Сервисы">▦</button><button class="top-search" onclick="showPage('students')">⌕ <span>Поиск</span></button><button class="profile-chip" id="userLabel" onclick="document.getElementById('profileMenu').classList.toggle('hidden')"><span class="avatar-mini">Р</span><span id="userName">Профиль</span>⌄</button><div id="profileMenu" class="profile-menu hidden"><b id="profileMenuName">Пользователь</b><button class="role-managers-only hidden" onclick="showPage('users')">Управление пользователями и ролями</button><button onclick="logout()">Выйти</button></div></div></header>
+<div class="shell">
+<aside><div style="width:100%">
+<div class="aside-title">АНАЛИЗ</div>
+<div class="nav active" data-page="home"><span class="ico">⌂</span> Рабочий стол</div>
+<div class="nav" data-page="stats"><span class="ico">▥</span> Отчёты старосты</div>
+<div class="nav" data-page="students"><span class="ico">♙</span> Список учеников</div>
+<div class="nav" data-page="journal"><span class="ico">▤</span> Журнал класса</div>
+<div class="nav" data-page="requests"><span class="ico">◷</span> Заявки на рассмотрении</div>
+<div class="aside-title">ВНЕУРОЧНАЯ ДЕЯТЕЛЬНОСТЬ</div>
+<div class="nav" data-page="tasks"><span class="ico">☑</span> Планирование</div>
+<div class="nav" data-page="events"><span class="ico">▦</span> План мероприятий</div>
+<div class="aside-title">ОРГАНИЗАЦИЯ ОБУЧЕНИЯ</div>
+<div class="nav" data-page="timetable"><span class="ico">▦</span> Расписание занятий</div>
+<div class="nav" data-page="materials"><span class="ico">▧</span> Материалы и документы</div>
+<div class="aside-title">ДОПОЛНИТЕЛЬНО</div>
+<div class="nav admin-only hidden" data-page="users"><span class="ico">♧</span> Кабинеты помощников</div>
+<div class="nav" data-page="events"><span class="ico">▣</span> События и календарь</div>
+<div class="nav" data-page="announcements"><span class="ico">▤</span> Объявления</div>
+<a href="https://myschool.72to.ru/diary/schedules/day?date=01-12-2026"
+   target="_blank"
+   class="nav"
+   style="display:block;text-decoration:none;color:inherit">
+   <span class="ico">🏫</span> Дневник Моя Школа →
+</a>
 
 <div class="nav" onclick="logout()"><span class="ico">↪</span> Выйти</div>
 </div></aside>
